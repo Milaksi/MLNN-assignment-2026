@@ -1,0 +1,94 @@
+
+[1/4] Loading and cleaning the data
+  read 776 rows x 9 columns from MLNN_assignment_data_2026A.xlsx
+  768 rows after removing 8 duplicates; class 0 = 500, class 1 = 268
+
+Cleaning change log:
+                column                                                                           change  cells affected
+           pregnancies                                                          quoted number -> number              43
+           pregnancies                                                  placeholder text '?' -> missing              25
+           pregnancies                                                          imputed with median (3)              25
+               glucose                                                      unit suffix 'mg/dL' removed              66
+               glucose                                                  placeholder text '?' -> missing              11
+               glucose                                            placeholder text 'missing' -> missing               8
+               glucose                                               placeholder text 'null' -> missing               6
+               glucose                                                placeholder text 'N/A' -> missing               9
+               glucose                                          physiologically impossible 0 -> missing               5
+               glucose                                                        imputed with median (117)              39
+        blood_pressure                                                placeholder text 'n/a' -> missing               9
+        blood_pressure                                                       unit suffix 'mmHg' removed              67
+        blood_pressure                                               placeholder text 'None' -> missing               8
+        blood_pressure                                                  placeholder text '?' -> missing               4
+        blood_pressure                                                         -999 sentinel -> missing               9
+        blood_pressure                                          physiologically impossible 0 -> missing              33
+        blood_pressure                                                         imputed with median (72)              63
+        skin_thickness                                          physiologically impossible 0 -> missing             230
+        skin_thickness                                                         imputed with median (29)             227
+               insulin                                                placeholder text 'N/A' -> missing              47
+               insulin                                                                 word 'zero' -> 0              16
+               insulin                                          physiologically impossible 0 -> missing             369
+               insulin                                                        imputed with median (126)             410
+                   bmi                                                      unit suffix 'kg/m2' removed              58
+                   bmi                                                   decimal comma -> decimal point              27
+                   bmi                                            placeholder text 'missing' -> missing              21
+                   bmi                                          physiologically impossible 0 -> missing              10
+                   bmi                                                      imputed with median (32.25)              30
+diabetes_pedigree_func                                                          quoted number -> number              37
+diabetes_pedigree_func                                                   decimal comma -> decimal point              82
+                   age                                             impossible age (500, -25) -> missing               2
+                   age                                                         imputed with median (29)               2
+               outcome                                                 text/boolean/padded label -> 0/1             326
+                 (all) exact duplicate rows removed (sheet rows 771, 772, 773, 774, 775, 776, 777, 778)               8
+           pregnancies                                               column renamed from 'Pregnancies '            <NA>
+               glucose                                      column renamed from 'glucose_level (mg/dL)'            <NA>
+        blood_pressure                                             column renamed from 'Blood Pressure'            <NA>
+        skin_thickness                                             column renamed from 'SKIN_THICKNESS'            <NA>
+               insulin                                          column renamed from 'Insulin (mu U/ml)'            <NA>
+                   bmi                                                        column renamed from 'BMI'            <NA>
+diabetes_pedigree_func                                     column renamed from 'Diabetes_Pedigree_Func'            <NA>
+                   age                                                      column renamed from ' Age '            <NA>
+               outcome                                           column renamed from 'Outcome / Target'            <NA>
+
+[2/4] Exploratory plots
+  saved 01_class_balance.png
+  saved 02_feature_distributions.png
+  saved 03_correlation_matrix.png
+  saved 04_features_by_class.png
+
+[3/4] Tuning Random Forest and XGBoost (5-fold CV, metric = f1)
+  Random Forest 80/20: tuned in 62s
+  XGBoost 80/20: tuned in 10s
+  Random Forest 70/30: tuned in 58s
+  XGBoost 70/30: tuned in 9s
+
+[4/4] Evaluation plots
+  saved 05_confusion_matrices.png
+  saved 06_xgboost_rounds.png
+  saved 07_random_forest_trees.png
+  saved 08_feature_importance.png
+
+==========================================================================================
+RESULTS (test set, positive class = diabetes)
+==========================================================================================
+Split         Model  Train n  Test n  CV F1 (best)  Accuracy  Precision  Recall    F1
+80/20 Random Forest      614     154         0.703     0.734      0.592   0.778 0.672
+80/20       XGBoost      614     154         0.678     0.727      0.583   0.778 0.667
+70/30 Random Forest      537     231         0.675     0.745      0.620   0.704 0.659
+70/30       XGBoost      537     231         0.675     0.740      0.611   0.716 0.659
+
+Always predicting 'negative' would give accuracy 0.651.
+
+Best parameters:
+  Random Forest | 80/20: {'class_weight': 'balanced', 'max_depth': 5, 'max_features': 'sqrt', 'min_samples_leaf': 3, 'n_estimators': 200}
+  XGBoost | 80/20: {'colsample_bytree': 0.718509402281633, 'gamma': 0.330533878126005, 'learning_rate': 0.012970917280826846, 'max_depth': 2, 'min_child_weight': 1, 'n_estimators': 591, 'scale_pos_weight': 1.87, 'subsample': 0.602208846849441}
+  Random Forest | 70/30: {'class_weight': 'balanced', 'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 3, 'n_estimators': 200}
+  XGBoost | 70/30: {'colsample_bytree': 0.718509402281633, 'gamma': 0.330533878126005, 'learning_rate': 0.012970917280826846, 'max_depth': 2, 'min_child_weight': 1, 'n_estimators': 591, 'scale_pos_weight': 1.87, 'subsample': 0.602208846849441}
+
+Train vs test (overfitting check):
+        Model Split  Train acc  Test acc  Train recall  Test recall  Train F1  Test F1  Test F1 95% CI low  Test F1 95% CI high  CV F1
+Random Forest 80/20      0.832     0.734         0.864        0.778     0.782    0.672               0.574                0.761  0.703
+      XGBoost 80/20      0.811     0.727         0.836        0.778     0.755    0.667               0.566                0.759  0.678
+Random Forest 70/30      0.948     0.745         0.973        0.704     0.929    0.659               0.573                0.739  0.675
+      XGBoost 70/30      0.829     0.740         0.840        0.716     0.773    0.659               0.571                0.738  0.675
+
+All files written to: /home/claude/repo2/claude/output

@@ -1,0 +1,5 @@
+Model,Split,Train acc,Test acc,Train recall,Test recall,Train F1,Test F1,Test F1 95% CI low,Test F1 95% CI high,CV F1
+Random Forest,80/20,0.832,0.734,0.864,0.778,0.782,0.672,0.574,0.761,0.703
+XGBoost,80/20,0.811,0.727,0.836,0.778,0.755,0.667,0.566,0.759,0.678
+Random Forest,70/30,0.948,0.745,0.973,0.704,0.929,0.659,0.573,0.739,0.675
+XGBoost,70/30,0.829,0.74,0.84,0.716,0.773,0.659,0.571,0.738,0.675

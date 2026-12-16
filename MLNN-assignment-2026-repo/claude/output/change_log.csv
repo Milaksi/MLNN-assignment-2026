@@ -1,0 +1,44 @@
+column,change,cells affected
+pregnancies,quoted number -> number,43
+pregnancies,placeholder text '?' -> missing,25
+pregnancies,imputed with median (3),25
+glucose,unit suffix 'mg/dL' removed,66
+glucose,placeholder text '?' -> missing,11
+glucose,placeholder text 'missing' -> missing,8
+glucose,placeholder text 'null' -> missing,6
+glucose,placeholder text 'N/A' -> missing,9
+glucose,physiologically impossible 0 -> missing,5
+glucose,imputed with median (117),39
+blood_pressure,placeholder text 'n/a' -> missing,9
+blood_pressure,unit suffix 'mmHg' removed,67
+blood_pressure,placeholder text 'None' -> missing,8
+blood_pressure,placeholder text '?' -> missing,4
+blood_pressure,-999 sentinel -> missing,9
+blood_pressure,physiologically impossible 0 -> missing,33
+blood_pressure,imputed with median (72),63
+skin_thickness,physiologically impossible 0 -> missing,230
+skin_thickness,imputed with median (29),227
+insulin,placeholder text 'N/A' -> missing,47
+insulin,word 'zero' -> 0,16
+insulin,physiologically impossible 0 -> missing,369
+insulin,imputed with median (126),410
+bmi,unit suffix 'kg/m2' removed,58
+bmi,decimal comma -> decimal point,27
+bmi,placeholder text 'missing' -> missing,21
+bmi,physiologically impossible 0 -> missing,10
+bmi,imputed with median (32.25),30
+diabetes_pedigree_func,quoted number -> number,37
+diabetes_pedigree_func,decimal comma -> decimal point,82
+age,"impossible age (500, -25) -> missing",2
+age,imputed with median (29),2
+outcome,text/boolean/padded label -> 0/1,326
+(all),"exact duplicate rows removed (sheet rows 771, 772, 773, 774, 775, 776, 777, 778)",8
+pregnancies,column renamed from 'Pregnancies ',
+glucose,column renamed from 'glucose_level (mg/dL)',
+blood_pressure,column renamed from 'Blood Pressure',
+skin_thickness,column renamed from 'SKIN_THICKNESS',
+insulin,column renamed from 'Insulin (mu U/ml)',
+bmi,column renamed from 'BMI',
+diabetes_pedigree_func,column renamed from 'Diabetes_Pedigree_Func',
+age,column renamed from ' Age ',
+outcome,column renamed from 'Outcome / Target',

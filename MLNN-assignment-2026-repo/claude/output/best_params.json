@@ -1,0 +1,36 @@
+{
+  "Random Forest | 80/20": {
+    "class_weight": "balanced",
+    "max_depth": 5,
+    "max_features": "sqrt",
+    "min_samples_leaf": 3,
+    "n_estimators": 200
+  },
+  "XGBoost | 80/20": {
+    "colsample_bytree": 0.718509402281633,
+    "gamma": 0.330533878126005,
+    "learning_rate": 0.012970917280826846,
+    "max_depth": 2,
+    "min_child_weight": 1,
+    "n_estimators": 591,
+    "scale_pos_weight": 1.87,
+    "subsample": 0.602208846849441
+  },
+  "Random Forest | 70/30": {
+    "class_weight": "balanced",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "min_samples_leaf": 3,
+    "n_estimators": 200
+  },
+  "XGBoost | 70/30": {
+    "colsample_bytree": 0.718509402281633,
+    "gamma": 0.330533878126005,
+    "learning_rate": 0.012970917280826846,
+    "max_depth": 2,
+    "min_child_weight": 1,
+    "n_estimators": 591,
+    "scale_pos_weight": 1.87,
+    "subsample": 0.602208846849441
+  }
+}
